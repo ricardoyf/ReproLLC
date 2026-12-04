@@ -62,7 +62,7 @@ def write_playlist(videos: list[Path]) -> str:
     fd, playlist = tempfile.mkstemp(suffix=".m3u", text=True)
     with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
         for video in videos:
-            handle.write(str(video.resolve()) + "\n")
+            handle.write(os.path.abspath(video) + "\n")
     return playlist
 
 
@@ -71,6 +71,25 @@ def write_input_conf() -> str:
     with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
         handle.write("MBTN_LEFT playlist-next\n")
     return input_conf
+
+
+def play_videos(player: str, videos: list[Path]) -> None:
+    playlist = write_playlist(videos)
+    input_conf = write_input_conf()
+
+    cmd = [
+        player,
+        playlist,
+        "--fullscreen",
+        "--loop-playlist=inf",
+        "--force-window=yes",
+        "--keep-open=yes",
+        "--hwdec=auto",
+        "--vo=gpu",
+        "--osc=no",
+        f"--input-conf={input_conf}",
+    ]
+    subprocess.Popen(cmd)
 
 
 def main() -> int:
@@ -92,22 +111,7 @@ def main() -> int:
     for index, video in enumerate(videos, start=1):
         print(f"{index:03d}. {video.relative_to(base)}")
 
-    playlist = write_playlist(videos)
-    input_conf = write_input_conf()
-
-    cmd = [
-        player,
-        playlist,
-        "--fullscreen",
-        "--loop-playlist=inf",
-        "--force-window=yes",
-        "--keep-open=yes",
-        "--hwdec=auto",
-        "--vo=gpu",
-        "--osc=no",
-        f"--input-conf={input_conf}",
-    ]
-    subprocess.Popen(cmd)
+    play_videos(player, videos)
     return 0
 
 

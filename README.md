@@ -4,7 +4,7 @@
 `292a6dd38a868a12f59fa577699fc1abbd12963880e3f6bd0f49551f3d7e3d04`
 <!-- app-release:end -->
 
-# reproLLC · Ubuntu v1.4 / Android v1
+# ReproLLC · Windows v1.4 / Ubuntu v1.4 / Android v1
 
 App Android independiente para reproducir fragmentos de video editados con VideoCortes o LosslessCut PC.
 
@@ -113,18 +113,16 @@ Para crear o actualizar solo el índice sin iniciar mpv:
 python3 reprollc_2h_aleatorio.py --index-only
 ```
 
-## PC con mpv/mpv.net (script original sin interfaz)
+## Windows v1.4 · Índice local de vídeos
 
-Archivos:
+1. Descarga y descomprime el repositorio completo. Con Python 3.10 o posterior (con Tkinter) y mpv o mpv.net instalados, abre **`reproLLC_pc.bat`**. Elige una carpeta local, unidad de red o ruta UNC como `\\dsplay214.local\video\home video`.
+2. Pulsa **Crear índice**. Examina la biblioteca completa una sola vez. Si pulsas **Reproducir** antes, la aplicación lo crea automáticamente. La selección de los siguientes pases sale del índice del PC. Los vídeos se reproducen directamente desde la ubicación original.
+3. **Actualizar una carpeta…** revisa solo la carpeta elegida y sus subcarpetas. Úsalo al añadir clips, incluso en años antiguos. Registra altas y bajas de ese árbol. Para un traslado entre carpetas actualiza ambas o su carpeta común.
+4. **Actualizar índice** revisa los nombres de toda la biblioteca y solo escribe las diferencias. Al terminar verás los añadidos, retirados, total de clips, fecha de creación, última revisión completa y fecha y alcance de la última actualización. Una interrupción conserva el índice y las fechas de la última operación completada.
+5. Reproduce por nombre o en orden aleatorio. Puedes filtrar por años o dejar ambos campos vacíos para incluir todos los clips. Se reconocen los cortes con dos marcas de tiempo del reproductor original y los vídeos con `LLC` y fecha inicial válida que reconoce la interfaz de Ubuntu. Los cortes antiguos con dos tiempos pero sin fecha siguen disponibles con ambos años vacíos.
 
-- `reproLLC.py`
-- `reproLLC_pc.py`
-- `reproLLC_pc.bat`
+El índice SQLite reside en `%LOCALAPPDATA%\ReproLLC\indices`, separado por origen y usuario. Usa siempre la misma ruta para una biblioteca. Las actualizaciones son manuales y no copian ni modifican los vídeos.
 
-Uso:
+### Script original sin interfaz
 
-1. Copia los scripts en la carpeta que quieras revisar o ejecútalos desde ella.
-2. Doble clic en `reproLLC_pc.bat`.
-3. Reproduce solo fragmentos editados detectados por dos marcas de tiempo en el nombre.
-
-No pide fechas ni carpeta. Busca en la carpeta actual y subcarpetas. Usa `mpvnet.exe` si está en `C:\mpv\mpvnet.exe`, en `C:\Program Files\mpv.net-v7.1.2.0-portable-x64\mpvnet.exe` o en el PATH.
+`python reproLLC.py` conserva la reproducción directa de los cortes con dos marcas de tiempo desde la carpeta de trabajo, sin botones ni fechas. Ambos modos usan mpv/mpv.net en las rutas habituales de Windows o en el PATH.
