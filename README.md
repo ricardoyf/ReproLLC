@@ -4,7 +4,7 @@
 `292a6dd38a868a12f59fa577699fc1abbd12963880e3f6bd0f49551f3d7e3d04`
 <!-- app-release:end -->
 
-# reproLLC · Ubuntu v1.3 / Android v1
+# reproLLC · Ubuntu v1.4 / Android v1
 
 App Android independiente para reproducir fragmentos de video editados con VideoCortes o LosslessCut PC.
 
@@ -97,6 +97,21 @@ marcas de tiempo del script PC original.
 **Controles de mpv:** clic izquierdo = siguiente clip; Espacio = pausa; Q = salir.
 La lista se repite automáticamente. Los errores de reproducción quedan en
 `~/.local/state/reprollc/mpv.log`.
+
+## Ubuntu: cola aleatoria de recomprimidos de hasta 2 horas
+
+El script `reprollc_2h_aleatorio.py` crea una cola aleatoria de vídeos de hasta
+dos horas y la abre a pantalla completa con mpv. Conserva en
+`~/.local/share/reprollc/playlists/Recomprimidos_duraciones.json` un índice
+persistente de duraciones, tamaño y fecha de modificación. En ejecuciones
+posteriores usa ese índice y llama a `ffprobe` únicamente para vídeos nuevos o
+modificados, reduciendo mucho el tiempo de arranque.
+
+Para crear o actualizar solo el índice sin iniciar mpv:
+
+```bash
+python3 reprollc_2h_aleatorio.py --index-only
+```
 
 ## PC con mpv/mpv.net (script original sin interfaz)
 
